@@ -1,0 +1,29 @@
+---
+/**
+ * Só renderiza se houver depoimentos REAIS e AUTORIZADOS (doc 02, item 4).
+ * Não gera dados estruturados de avaliação.
+ */
+import { site } from '@/data/site';
+import Secao from './Secao.astro';
+const { depoimentos } = site.conteudo;
+---
+
+{depoimentos.length > 0 && (
+  <Secao id="depoimentos" titulo="O que dizem nossos clientes">
+    <ul class="grade depoimentos">
+      {depoimentos.map((d) => (
+        <li class="cartao">
+          <figure>
+            <blockquote><p>{d.texto}</p></blockquote>
+            <figcaption>— {d.autor}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </Secao>
+)}
+
+<style>
+  .depoimentos { list-style: none; padding: 0; }
+  figcaption { margin-top: 0.75rem; font-weight: 600; }
+</style>

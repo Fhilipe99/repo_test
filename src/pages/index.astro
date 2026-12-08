@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/Hero.astro';
+import Secao from '@/components/Secao.astro';
+import ListaCartoes from '@/components/ListaCartoes.astro';
+import Processo from '@/components/Processo.astro';
+import Depoimentos from '@/components/Depoimentos.astro';
+import Faq from '@/components/Faq.astro';
+import Contato from '@/components/Contato.astro';
+import WhatsappFlutuante from '@/components/WhatsappFlutuante.astro';
+import { site } from '@/data/site';
+import { schemaNegocio } from '@/lib/schema';
+
+const { servicos, diferenciais } = site.conteudo;
+const schemas = [schemaNegocio(site, Astro.site ?? new URL('http://localhost:4321'))];
+---
+
+<Base titulo={site.seo.titulo} descricao={site.seo.descricao} schemas={schemas}>
+  <Hero />
+  <Secao id="servicos" titulo={servicos.titulo} intro={servicos.intro}>
+    <ListaCartoes itens={servicos.itens} />
+  </Secao>
+  <Processo />
+  <Secao id="diferenciais" titulo={diferenciais.titulo}>
+    <ListaCartoes itens={diferenciais.itens} />
+  </Secao>
+  <Depoimentos />
+  <Faq />
+  <Contato />
+  <WhatsappFlutuante />
+</Base>

@@ -1,0 +1,31 @@
+---
+/**
+ * Botão de contato principal. Usa WhatsApp se configurado; senão, telefone.
+ * É um <a> (navegação externa), não <button> (doc 01, item 6).
+ */
+import { site } from '@/data/site';
+import { linkTelefone, linkWhatsapp } from '@/lib/contato';
+import IconeWhatsapp from './IconeWhatsapp.astro';
+
+interface Props {
+  texto?: string;
+  variante?: 'primario' | 'secundario';
+  class?: string;
+}
+const { texto, variante = 'primario', class: classe } = Astro.props;
+const wa = linkWhatsapp(site.negocio.whatsapp, site.negocio.mensagemWhatsapp);
+const tel = linkTelefone(site.negocio.telefone);
+const href = wa ?? tel ?? '#contato';
+const rotulo = texto ?? (wa ? 'Chamar no WhatsApp' : 'Ligar agora');
+---
+
+<a
+  class:list={['botao', `botao--${variante}`, classe]}
+  href={href}
+  {...wa ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+  data-evento={wa ? 'clique_whatsapp' : 'clique_telefone'}
+>
+  {wa && <IconeWhatsapp />}
+  <span>{rotulo}</span>
+  {wa && <span class="sr-only">(abre em nova aba)</span>}
+</a>

@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import BotaoContato from '@/components/BotaoContato.astro';
+import { site } from '@/data/site';
+---
+
+<Base titulo={`Página não encontrada | ${site.negocio.nome}`} descricao="A página que você procurou não existe." noindex>
+  <section class="secao">
+    <div class="container erro">
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado ou ter sido digitado errado.</p>
+      <div class="erro__acoes">
+        <a class="botao botao--secundario" href="/">Voltar para o início</a>
+        <BotaoContato />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .erro { display: grid; gap: 1rem; justify-items: start; }
+  .erro__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

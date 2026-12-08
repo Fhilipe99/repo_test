@@ -1,0 +1,66 @@
+---
+/**
+ * Cabeçalho fixo sem JavaScript. Em telas pequenas, os links da navegação
+ * ficam numa linha rolável abaixo da marca (nada essencial é escondido).
+ */
+import { site } from '@/data/site';
+import BotaoContato from './BotaoContato.astro';
+
+const links = [
+  { href: '/#servicos', texto: 'Serviços' },
+  { href: '/#como-funciona', texto: 'Como funciona' },
+  { href: '/#perguntas', texto: 'Dúvidas' },
+  { href: '/#contato', texto: 'Contato' },
+];
+---
+
+<header class="cabecalho">
+  <div class="container cabecalho__grade">
+    <a class="cabecalho__marca" href="/">{site.negocio.nome}</a>
+    <nav class="cabecalho__nav" aria-label="Principal">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+      </ul>
+    </nav>
+    <BotaoContato texto="Orçamento" class="cabecalho__cta" />
+  </div>
+</header>
+
+<style>
+  .cabecalho {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--cor-fundo); border-bottom: 1px solid var(--cor-borda);
+  }
+  .cabecalho__grade {
+    display: grid; align-items: center; column-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'marca cta' 'nav nav';
+    padding-block: 0.5rem 0.25rem;
+  }
+  .cabecalho__marca {
+    grid-area: marca; font-weight: 800; font-size: 1.1rem;
+    color: var(--cor-primaria); text-decoration: none;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cabecalho__grade :global(.cabecalho__cta) {
+    grid-area: cta; min-height: 44px; padding: 0.5rem 1rem; font-size: 0.95rem;
+  }
+  .cabecalho__nav { grid-area: nav; min-width: 0; }
+  .cabecalho__nav ul {
+    list-style: none; padding: 0; display: flex; gap: 0.25rem;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .cabecalho__nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem;
+    color: var(--cor-texto); text-decoration: none; white-space: nowrap; border-radius: var(--raio);
+  }
+  .cabecalho__nav a:hover { background: var(--cor-fundo-alt); }
+
+  @media (min-width: 56rem) {
+    .cabecalho__grade {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: 'marca nav cta';
+      padding-block: 0.5rem;
+    }
+  }
+</style>
