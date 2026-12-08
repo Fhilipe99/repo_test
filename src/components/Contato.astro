@@ -1,0 +1,73 @@
+---
+/**
+ * Seção de contato e SEO local: NAP (nome, endereço, telefone), horários,
+ * área atendida e rota. Estes dados devem ser IDÊNTICOS ao Perfil da
+ * Empresa no Google e aos demais perfis oficiais.
+ * Sem embed de mapa: evita cookies de terceiros e peso extra (doc 02/04).
+ */
+import { site } from '@/data/site';
+import { linkRota, linkTelefone } from '@/lib/contato';
+import { rotuloHorario } from '@/lib/horarios';
+import BotaoContato from './BotaoContato.astro';
+
+const { negocio } = site;
+const { ctaFinal } = site.conteudo;
+const end = negocio.endereco;
+const enderecoTexto = end
+  ? `${end.rua}${end.bairro ? `, ${end.bairro}` : ''}, ${end.cidade} - ${end.uf}, ${end.cep}`
+  : null;
+const tel = linkTelefone(negocio.telefone);
+---
+
+<section id="contato" class="contato" aria-labelledby="contato-titulo">
+  <div class="container contato__grade">
+    <div>
+      <h2 id="contato-titulo">{ctaFinal.titulo}</h2>
+      <p class="contato__texto">{ctaFinal.texto}</p>
+      <BotaoContato />
+    </div>
+
+    <div class="contato__dados">
+      <address>
+        <p><strong>{negocio.nome}</strong></p>
+        {enderecoTexto && <p>{enderecoTexto}</p>}
+        {tel && <p>Telefone: <a href={tel} data-evento="clique_telefone">{negocio.telefone}</a></p>}
+        {negocio.email && <p>E-mail: <a href={`mailto:${negocio.email}`}>{negocio.email}</a></p>}
+      </address>
+
+      {enderecoTexto && (
+        <p>
+          <a href={linkRota(enderecoTexto)} target="_blank" rel="noopener noreferrer" data-evento="clique_rota">
+            Ver rota no mapa<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </p>
+      )}
+
+      {negocio.horarios.length > 0 && (
+        <>
+          <h3>Horário de atendimento</h3>
+          <ul>{negocio.horarios.map((h) => <li>{rotuloHorario(h)}</li>)}</ul>
+        </>
+      )}
+
+      {negocio.areaAtendida.length > 0 && (
+        <>
+          <h3>Região atendida</h3>
+          <p>{negocio.areaAtendida.join(', ')}</p>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contato { padding-block: var(--espaco-secao); background: var(--cor-primaria); color: var(--cor-primaria-texto); }
+  .contato a:not(.botao) { color: inherit; }
+  .contato__grade { display: grid; gap: 2.5rem; }
+  .contato__texto { margin-bottom: 1.5rem; max-width: 34rem; }
+  .contato__dados { display: grid; gap: 0.75rem; align-content: start; }
+  .contato__dados h3 { margin-top: 0.75rem; }
+  .contato__dados ul { padding-inline-start: 1.2rem; }
+  address { font-style: normal; display: grid; gap: 0.25rem; }
+  @media (min-width: 48rem) { .contato__grade { grid-template-columns: 1fr 1fr; } }
+</style>

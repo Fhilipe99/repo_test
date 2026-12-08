@@ -1,0 +1,26 @@
+/*
+ * IDENTIDADE VISUAL DO CLIENTE
+ * Troque apenas estas variáveis para adaptar o template à marca.
+ * Confira contraste (mín. 4.5:1 para texto) em https://webaim.org/resources/contrastchecker/
+ */
+:root {
+  --cor-primaria: #1e3a5f;        /* fundos de destaque, cabeçalhos */
+  --cor-primaria-texto: #ffffff;  /* texto sobre a cor primária */
+  --cor-destaque: #0b7a3b;        /* botão principal (CTA) */
+  --cor-destaque-hover: #09622f;
+  --cor-destaque-texto: #ffffff;
+  --cor-fundo: #ffffff;
+  --cor-fundo-alt: #f3f5f8;
+  --cor-texto: #1b1f24;
+  --cor-texto-suave: #4a5260;
+  --cor-borda: #d6dbe3;
+  --cor-foco: #f5a623;
+
+  /* Fontes de sistema: zero download, nenhum CLS por troca de fonte. */
+  --fonte-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fonte-titulo: var(--fonte-base);
+
+  --raio: 0.5rem;
+  --largura-max: 72rem;
+  --espaco-secao: clamp(3rem, 8vw, 6rem);
+}

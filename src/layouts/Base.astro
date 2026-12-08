@@ -1,0 +1,64 @@
+---
+/**
+ * Layout base: <head> completo (SEO, Open Graph, canonical, robots, JSON-LD),
+ * link de "pular para o conteúdo", cabeçalho e rodapé.
+ */
+import '@/styles/global.css';
+import { site } from '@/data/site';
+import { jsonLd } from '@/lib/schema';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** Força noindex nesta página (ex.: 404). */
+  noindex?: boolean;
+  /** Objetos JSON-LD específicos da página. */
+  schemas?: Record<string, unknown>[];
+}
+
+const { titulo, descricao, noindex = false, schemas = [] } = Astro.props;
+const indexavel = import.meta.env.PUBLIC_INDEXAVEL === 'true' && !noindex;
+const siteUrl = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const imagemOg = new URL(site.seo.imagemOg, siteUrl).href;
+---
+
+<!doctype html>
+<html lang={site.seo.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={indexavel ? 'index, follow' : 'noindex, nofollow'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph / compartilhamento -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.seo.idioma.replace('-', '_')} />
+    <meta property="og:site_name" content={site.negocio.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagemOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {indexavel && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {schemas.map((s) => <script type="application/ld+json" set:html={jsonLd(s)} />)}
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

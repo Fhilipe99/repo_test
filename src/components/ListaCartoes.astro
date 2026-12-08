@@ -1,0 +1,19 @@
+---
+/** Grade de cartões título + descrição. Usada em Serviços e Diferenciais. */
+import type { Servico } from '@/data/tipos';
+interface Props { itens: Servico[] }
+const { itens } = Astro.props;
+---
+
+<ul class="grade lista-cartoes">
+  {itens.map((item) => (
+    <li class="cartao">
+      <h3>{item.titulo}</h3>
+      <p>{item.descricao}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .lista-cartoes { list-style: none; padding: 0; }
+</style>

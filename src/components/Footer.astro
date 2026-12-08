@@ -1,0 +1,22 @@
+---
+import { site } from '@/data/site';
+const ano = new Date().getFullYear();
+const { legal, negocio } = site;
+---
+
+<footer class="rodape">
+  <div class="container rodape__grade">
+    <p>
+      © {ano} {legal.razaoSocial || negocio.nome}{legal.cnpj && ` · CNPJ ${legal.cnpj}`}
+    </p>
+    <nav aria-label="Links legais">
+      <a href="/privacidade/">Aviso de privacidade</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .rodape { padding-block: 2rem 6rem; font-size: 0.9rem; color: var(--cor-texto-suave); border-top: 1px solid var(--cor-borda); }
+  .rodape__grade { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+  .rodape a { color: inherit; }
+</style>

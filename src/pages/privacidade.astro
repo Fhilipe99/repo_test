@@ -1,0 +1,54 @@
+---
+/**
+ * MODELO de aviso de privacidade para landing page SEM formulário e SEM
+ * analytics. Se o projeto adicionar formulário, analytics, pixel ou
+ * automação (n8n/WhatsApp API), este texto PRECISA ser revisado
+ * (doc 04, itens 8 e 9). Não é parecer jurídico.
+ */
+import Base from '@/layouts/Base.astro';
+import { site } from '@/data/site';
+
+const { negocio, legal } = site;
+const dataFormatada = new Date(`${legal.privacidadeAtualizadaEm}T12:00:00`).toLocaleDateString('pt-BR');
+---
+
+<Base titulo={`Aviso de privacidade | ${negocio.nome}`} descricao={`Como ${negocio.nome} trata dados pessoais neste site.`}>
+  <article class="secao">
+    <div class="container texto-legal">
+      <h1>Aviso de privacidade</h1>
+      <p><small>Última atualização: <time datetime={legal.privacidadeAtualizadaEm}>{dataFormatada}</time></small></p>
+
+      <h2>Quem somos</h2>
+      <p>
+        Este site pertence a {legal.razaoSocial || negocio.nome}{legal.cnpj && `, CNPJ ${legal.cnpj}`}.
+      </p>
+
+      <h2>Quais dados este site coleta</h2>
+      <p>
+        Este site não possui formulários, não usa cookies de rastreamento e não utiliza ferramentas de
+        análise de visitas. A hospedagem pode registrar dados técnicos de acesso (como endereço IP,
+        navegador e data/hora) para segurança e funcionamento do serviço.
+      </p>
+
+      <h2>Contato pelo WhatsApp e telefone</h2>
+      <p>
+        Ao clicar nos botões de WhatsApp ou telefone, você sai deste site e inicia uma conversa por
+        aplicativo de terceiros. Os dados que você enviar nessa conversa (nome, número e mensagem) são
+        usados apenas para responder ao seu contato e prestar o serviço solicitado. O WhatsApp tem sua
+        própria política de privacidade.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode pedir confirmação, acesso, correção ou exclusão dos seus dados pessoais, entre outros
+        direitos previstos na Lei Geral de Proteção de Dados (Lei 13.709/2018), pelo e-mail
+        <a href={`mailto:${legal.emailPrivacidade}`}>{legal.emailPrivacidade}</a>.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .texto-legal { max-width: 48rem; display: grid; gap: 1rem; }
+  .texto-legal h2 { margin: 1rem 0 0; font-size: 1.3rem; }
+</style>

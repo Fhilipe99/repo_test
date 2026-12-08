@@ -1,0 +1,25 @@
+---
+/** Atalho fixo para o WhatsApp. Só aparece se o número estiver configurado. */
+import { site } from '@/data/site';
+import { linkWhatsapp } from '@/lib/contato';
+import IconeWhatsapp from './IconeWhatsapp.astro';
+const wa = linkWhatsapp(site.negocio.whatsapp, site.negocio.mensagemWhatsapp);
+---
+
+{wa && (
+  <a class="wa-flutuante" href={wa} target="_blank" rel="noopener noreferrer" data-evento="clique_whatsapp">
+    <IconeWhatsapp />
+    <span class="sr-only">Conversar no WhatsApp (abre em nova aba)</span>
+  </a>
+)}
+
+<style>
+  .wa-flutuante {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 40;
+    width: 56px; height: 56px; display: grid; place-items: center;
+    border-radius: 50%; background: #1f7a43; color: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  }
+  .wa-flutuante :global(svg) { width: 30px; height: 30px; }
+  @media print { .wa-flutuante { display: none; } }
+</style>

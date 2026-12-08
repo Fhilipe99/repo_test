@@ -1,0 +1,27 @@
+{
+  "name": "astro-landing-base",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Template base de landing page para negócios locais (pacotes Web Start / Web Growth).",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:conteudo": "node scripts/check-conteudo.mjs",
+    "validar": "npm run check && npm run build && npm run check:conteudo",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

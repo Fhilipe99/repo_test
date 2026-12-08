@@ -1,0 +1,29 @@
+---
+import { site } from '@/data/site';
+import Secao from './Secao.astro';
+const { processo } = site.conteudo;
+---
+
+<Secao id="como-funciona" titulo={processo.titulo} alternada>
+  <ol class="passos">
+    {processo.passos.map((p) => (
+      <li class="passo">
+        <h3>{p.titulo}</h3>
+        <p>{p.descricao}</p>
+      </li>
+    ))}
+  </ol>
+</Secao>
+
+<style>
+  .passos { list-style: none; padding: 0; counter-reset: passo; display: grid; gap: 1.5rem; }
+  .passo { counter-increment: passo; position: relative; padding-inline-start: 3.5rem; }
+  .passo::before {
+    content: counter(passo);
+    position: absolute; inset-inline-start: 0; top: 0;
+    width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+    border-radius: 50%; background: var(--cor-primaria); color: var(--cor-primaria-texto); font-weight: 700;
+  }
+  .passo p { color: var(--cor-texto-suave); }
+  @media (min-width: 48rem) { .passos { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+</style>

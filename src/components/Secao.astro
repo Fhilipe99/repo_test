@@ -1,0 +1,18 @@
+---
+/** Wrapper genérico de seção: id para âncora, título H2 e fundo alternado. */
+interface Props {
+  id: string;
+  titulo: string;
+  intro?: string;
+  alternada?: boolean;
+}
+const { id, titulo, intro, alternada = false } = Astro.props;
+---
+
+<section id={id} class:list={['secao', { 'secao--alt': alternada }]} aria-labelledby={`${id}-titulo`}>
+  <div class="container">
+    <h2 id={`${id}-titulo`}>{titulo}</h2>
+    {intro && <p class="secao__intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
